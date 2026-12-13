@@ -28,8 +28,8 @@ const faqJsonLd = JSON.stringify({
 
 const STATS = [
   { value: "OIDC / 2.1", label: "标准协议 · OpenID Connect + OAuth 2.1" },
-  { value: "1 个账号", label: "通行 BBS、XAdmin 与全线 airdb 服务" },
-  { value: "0 份影像", label: "证件核验即弃 · 只留结果与哈希" },
+  { value: "1 个账号", label: "目标：统一接入 BBS 与 XAdmin" },
+  { value: "0 份影像", label: "设计目标：核验后不保留证件影像" },
   { value: "2 套环境", label: "国内 id.airdb.net · 海外 airdb.id" },
 ];
 
@@ -95,8 +95,8 @@ const CODE_SAMPLES = [
 ---
 
 <ProductLayout
-  title="airdb.id — 统一身份平台 · 一个身份，通行所有 airdb 服务"
-  description="airdb.id 是 airdb 体系的统一身份平台：OIDC / OAuth 2.1 单点登录、Passkey 多因素、审计风控与零信任接入，并为 AI Agent 与机器人签发可追责的 Agent ID。实名核验坚持「核验即弃」——只留结果与哈希，不留证件影像。"
+  title="airdb.id — 统一身份平台建设进度与登录入口"
+  description="查看 airdb 身份平台建设进度、现行 SSO 入口及 OIDC、Passkey 与机器人身份的规划。"
   path="/"
 >
   <!-- ============ HERO ============ -->
@@ -106,18 +106,15 @@ const CODE_SAMPLES = [
       <div class="hero-copy">
         <p class="eyebrow reveal">airdb.id · 统一身份平台</p>
         <h1 class="reveal">
-          一个身份，<br />
-          <span class="ital">通行所有</span><br />
-          airdb 服务。
+          一个账号，<br />
+          <span class="ital">统一登录</span>。
         </h1>
         <p class="lede reveal">
-          airdb.id 是 airdb 体系的身份中枢：为人提供 OIDC / OAuth 2.1 单点登录、
-          Passkey 多因素与零信任接入，也为机器人签发可追责的 Agent ID。
-          实名核验坚持「核验即弃」——证件是用来核验的，不是用来收藏的。
+          统一登录与账号中心正在建设。已有账号请使用现行 SSO 入口；Passkey、实名核验和机器人身份仍在规划中。
         </p>
         <div class="hero-actions reveal">
-          <a class="btn btn-solid" href={SSO_URL} rel="noopener">登录 airdb ID</a>
-          <a class="btn btn-ghost" href="#verify">了解核验即弃</a>
+          <a class="btn btn-solid" href={SSO_URL} rel="noopener">前往现行 SSO</a>
+          <a class="btn btn-ghost" href="#capabilities">查看能力与进度</a>
         </div>
         <p class="hero-note reveal">
           平台建设中 · 现行入口 <span class="mono">sso.airdb.dev</span> · 国内环境 <span class="mono">id.airdb.net</span>
@@ -189,7 +186,7 @@ const CODE_SAMPLES = [
             >未留存</text>
           </svg>
         </figure>
-        <p class="spec-note">▲ 示例样本：我们保存的全部，就是这张卡上的东西。</p>
+        <p class="spec-note">▲ 规划中的核验结果示例，当前页面不收集证件。</p>
       </div>
     </div>
 
@@ -210,11 +207,11 @@ const CODE_SAMPLES = [
     <div class="shell">
       <header class="section-head">
         <p class="eyebrow">平台能力</p>
-        <h2>七件事，<span class="ital">一个身份</span>。</h2>
+        <h2>平台能力与<span class="ital">建设进度</span></h2>
         <p class="section-lede">
           登录、账号、多因素、审计、实名、零信任，再加上机器人——
           人和机器人的身份相关的事都归这里，业务系统不再各自管用户。
-          状态如实标注：没上线，就写规划中。
+          {CAPABILITIES.filter(c => c.status === "building").length} 项建设中 · {CAPABILITIES.filter(c => c.status === "planned").length} 项规划中。下方展示设计方案，实际可用范围以正式发布为准。
         </p>
       </header>
       <div class="cap-grid">
@@ -545,7 +542,7 @@ const CODE_SAMPLES = [
       <p>把登录和用户交给 airdb.id，业务只做业务。接入排期、能力建议、台账缺漏——都欢迎提 issue。</p>
       <div class="hero-actions">
         <a class="btn btn-paper" href="https://github.com/airdb-site/airdb.id/issues" rel="noopener">GitHub 提 Issue</a>
-        <a class="btn btn-ghost-light" href={SSO_URL} rel="noopener">登录 airdb ID</a>
+        <a class="btn btn-ghost-light" href={SSO_URL} rel="noopener">前往现行 SSO</a>
       </div>
     </div>
   </section>
